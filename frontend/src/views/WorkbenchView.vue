@@ -1,5 +1,7 @@
 <template>
   <section class="page" :data-module="meta.key">
+    <DeliveryConsole v-if="meta.key === 'exportlog'" />
+    <template v-else>
     <header class="page-head">
       <div>
         <h2>{{ meta.name }}</h2>
@@ -14,6 +16,9 @@
         </button>
       </div>
     </header>
+
+    <VisitReceiptPanel v-if="meta.key === 'visit'" @changed="reload" />
+    <LocationRecheckPanel v-if="meta.key === 'location'" />
 
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
@@ -90,6 +95,7 @@
       <span>共 {{ total }} 条{{ meta.name }}记录</span>
       <span v-if="errorMessage" class="error-text">{{ errorMessage }}</span>
     </footer>
+    </template>
   </section>
 </template>
 
@@ -104,6 +110,9 @@ import {
   runAction as applyAction,
 } from '@/api/local-service'
 import type { EntryRow } from '@/data/types'
+import DeliveryConsole from '@/components/delivery/DeliveryConsole.vue'
+import VisitReceiptPanel from '@/components/visit/VisitReceiptPanel.vue'
+import LocationRecheckPanel from '@/components/location/LocationRecheckPanel.vue'
 
 const props = defineProps<{ moduleKey: string }>()
 const meta = moduleMeta(props.moduleKey)

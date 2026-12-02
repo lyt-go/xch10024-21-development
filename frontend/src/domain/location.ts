@@ -4,8 +4,8 @@ export const MODULE = 'location'
 export const ENTITY = '定位记录'
 export const NAME = '定位记录'
 export const OPERATION_TERM = "确认位置"
-export const FIELDS = ["定位时刻", "经纬坐标", "定位精度", "登记编号", "负责人", "生效版本", "附注"]
-export const REQUIRED_FIELDS = ["定位时刻", "经纬坐标", "定位精度"]
+export const FIELDS = ["点位名称", "区域名称", "观测时段", "定位时刻", "经纬坐标", "定位精度", "登记编号", "负责人", "生效版本", "附注"]
+export const REQUIRED_FIELDS = ["点位名称", "区域名称", "观测时段", "定位时刻", "经纬坐标", "定位精度"]
 export const STATUS_ORDER = ["草稿", "待确认", "已确认", "已撤回"]
 export const ACTION_RULES: Record<string, string> = {"确认位置": "已确认", "提交确认": "待确认", "撤回记录": "已撤回"}
 
